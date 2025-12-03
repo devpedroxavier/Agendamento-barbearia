@@ -1,0 +1,280 @@
+import { StyleSheet, Dimensions, Platform } from 'react-native';
+
+const { width } = Dimensions.get('window');
+
+const colors = {
+    background: '#F5F7FB',
+    card: '#FFFFFF',
+    primary: '#2B7A78',      // barber-accent (teal)
+    accent: '#D7263D',       // barber-accent (red)
+    text: '#222831',
+    muted: '#6B6E75',
+    success: '#28A745',
+    danger: '#E63946',
+    border: '#E6E9EE',
+};
+
+const shadow = Platform.select({
+    ios: {
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.08,
+        shadowRadius: 6,
+    },
+    android: {
+        elevation: 3,
+    },
+});
+
+export default StyleSheet.create({
+    // Layout
+    container: {
+        flex: 1,
+        backgroundColor: colors.background,
+    },
+    content: {
+        paddingHorizontal: 16,
+        paddingBottom: 24,
+    },
+
+    // Header
+    header: {
+        backgroundColor: colors.card,
+        paddingHorizontal: 16,
+        paddingTop: 12,
+        paddingBottom: 12,
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        borderBottomWidth: 1,
+        borderBottomColor: colors.border,
+    },
+    headerLeft: { flexDirection: 'row', alignItems: 'center' },
+    avatar: {
+        width: 56,
+        height: 56,
+        borderRadius: 28,
+        backgroundColor: '#DDD',
+    },
+    barberInfo: {
+        marginLeft: 12,
+    },
+    barberName: {
+        fontSize: 17,
+        fontWeight: '600',
+        color: colors.text,
+    },
+    barberSub: {
+        marginTop: 2,
+        fontSize: 13,
+        color: colors.muted,
+    },
+
+    // Calendar / Month
+    calendarContainer: {
+        marginTop: 14,
+        marginBottom: 8,
+    },
+    monthBar: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        paddingHorizontal: 4,
+        marginBottom: 8,
+    },
+    monthTitle: {
+        fontSize: 16,
+        fontWeight: '600',
+        color: colors.text,
+    },
+    arrowButton: {
+        padding: 8,
+    },
+
+    // Day strip
+    dayStrip: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        paddingVertical: 6,
+        marginBottom: 10,
+    },
+    dayItem: {
+        width: (width - 32) / 7,
+        alignItems: 'center',
+        paddingVertical: 6,
+    },
+    dayLabel: { fontSize: 12, color: colors.muted },
+    dayNumber: {
+        marginTop: 4,
+        fontSize: 14,
+        fontWeight: '600',
+        color: colors.text,
+    },
+    daySelected: {
+        backgroundColor: colors.primary,
+        color: '#fff',
+        borderRadius: 20,
+        paddingHorizontal: 8,
+        paddingVertical: 4,
+        overflow: 'hidden',
+    },
+
+    // Time slots grid
+    slotsContainer: {
+        flexDirection: 'row',
+        flexWrap: 'wrap',
+        marginTop: 6,
+    },
+    slot: {
+        width: (width - 48) / 3,
+        margin: 6,
+        height: 44,
+        borderRadius: 8,
+        backgroundColor: colors.card,
+        alignItems: 'center',
+        justifyContent: 'center',
+        borderWidth: 1,
+        borderColor: colors.border,
+        ...shadow,
+    },
+    slotText: { fontSize: 13, color: colors.text },
+    slotAvailable: {
+        backgroundColor: '#FFF',
+        borderColor: colors.primary,
+    },
+    slotBooked: {
+        backgroundColor: '#F8F0F0',
+        borderColor: colors.border,
+    },
+    slotSelected: {
+        backgroundColor: colors.primary,
+        borderColor: colors.primary,
+    },
+    slotSelectedText: { color: '#FFF' },
+
+    // Services list
+    servicesHeader: {
+        fontSize: 16,
+        fontWeight: '700',
+        color: colors.text,
+        marginTop: 18,
+        marginBottom: 8,
+    },
+    serviceCard: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        padding: 12,
+        borderRadius: 10,
+        backgroundColor: colors.card,
+        marginBottom: 10,
+        borderWidth: 1,
+        borderColor: colors.border,
+        ...shadow,
+    },
+    serviceInfo: { flex: 1, marginLeft: 12 },
+    serviceName: { fontSize: 15, fontWeight: '600', color: colors.text },
+    serviceDesc: { marginTop: 2, fontSize: 12, color: colors.muted },
+    servicePrice: { fontSize: 15, fontWeight: '700', color: colors.primary },
+
+    // Appointment card
+    appointmentCard: {
+        marginTop: 12,
+        padding: 14,
+        borderRadius: 12,
+        backgroundColor: colors.card,
+        borderWidth: 1,
+        borderColor: colors.border,
+        ...shadow,
+    },
+    appointmentRow: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+    },
+    appointmentTime: { fontSize: 16, fontWeight: '700', color: colors.text },
+    appointmentMeta: { fontSize: 13, color: colors.muted },
+
+    // Forms / Inputs
+    label: { fontSize: 13, color: colors.muted, marginBottom: 6 },
+    input: {
+        height: 44,
+        borderRadius: 8,
+        backgroundColor: '#FFF',
+        borderWidth: 1,
+        borderColor: colors.border,
+        paddingHorizontal: 12,
+        fontSize: 14,
+        color: colors.text,
+        marginBottom: 12,
+    },
+
+    // Buttons
+    primaryButton: {
+        height: 48,
+        borderRadius: 10,
+        backgroundColor: colors.primary,
+        alignItems: 'center',
+        justifyContent: 'center',
+        ...shadow,
+    },
+    primaryButtonText: {
+        color: '#FFF',
+        fontSize: 15,
+        fontWeight: '700',
+    },
+    ghostButton: {
+        height: 44,
+        borderRadius: 10,
+        borderWidth: 1,
+        borderColor: colors.primary,
+        backgroundColor: 'transparent',
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    ghostButtonText: {
+        color: colors.primary,
+        fontSize: 14,
+        fontWeight: '700',
+    },
+
+    // Modal
+    modalOverlay: {
+        flex: 1,
+        backgroundColor: 'rgba(0,0,0,0.35)',
+        justifyContent: 'flex-end',
+    },
+    modalContent: {
+        backgroundColor: colors.card,
+        padding: 16,
+        borderTopLeftRadius: 14,
+        borderTopRightRadius: 14,
+        maxHeight: '80%',
+    },
+
+    // Empty / Placeholder
+    emptyContainer: {
+        padding: 28,
+        alignItems: 'center',
+    },
+    emptyTitle: { fontSize: 16, fontWeight: '700', color: colors.muted },
+    emptySubtitle: { marginTop: 6, fontSize: 13, color: colors.muted, textAlign: 'center' },
+
+    // Footer
+    footer: {
+        padding: 12,
+        backgroundColor: colors.card,
+        borderTopWidth: 1,
+        borderTopColor: colors.border,
+    },
+    footerRow: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+    },
+
+    // Utilities
+    row: { flexDirection: 'row', alignItems: 'center' },
+    spaceSmall: { height: 8 },
+    spaceMedium: { height: 16 },
+    spaceLarge: { height: 24 },
+});
